@@ -1,25 +1,25 @@
 const apiKey = "cf0f9a4eedc14fa6b9c81022260301";
-const form = document.querySelector("#weather-form");
-const cityInput = document.querySelector("#city");
+   const form = document.querySelector("#weather-form");
+    const cityInput = document.querySelector("#city");
 const weatherInfo = document.querySelector("#weather-info");
 
-form.addEventListener("submit", function (e) {
+      form.addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const city = cityInput.value.trim();
+          const city = cityInput.value.trim();
 
-  if (city === "") {
-    alert("Please enter a city name");
-    return;
-  }
-
+     if (city === "") {
+     alert("Please enter a city name");
+              return;
+   }
+ 
   fetch(
     `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}&aqi=no`
   )
-    .then((response) => response.json())
-    .then((data) => {
-      if (data.error) {
-        weatherInfo.innerHTML = `<p>City not found ❌</p>`;
+          .then((response) => response.json())
+            .then((data) => {
+             if (data.error) {
+               weatherInfo.innerHTML = `<p>City not found </p>`;
         return;
       }
 
